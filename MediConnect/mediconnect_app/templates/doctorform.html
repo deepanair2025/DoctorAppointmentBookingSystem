@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-12 col-md-10 col-lg-8">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body p-4">
+
+                    <h3 class="text-center mb-4">Doctor Master</h3>
+
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <!-- Login Details -->
+                        <h5 class="mb-3">Doctor Login Details</h5>
+                        <div class="mb-4">
+                            {{ dl.as_p }}
+                        </div>
+
+                        <hr>
+
+                        <!-- Professional Details -->
+                        <h5 class="mb-3">Professional Details</h5>
+                        <div class="mb-4">
+                            {{ dp.as_p }}
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-flex flex-column flex-md-row gap-2 mt-3">
+
+                            <button type="submit" class="btn btn-success w-100">
+                                ADD DOCTOR
+                            </button>
+
+                            <button type="reset" class="btn btn-outline-secondary w-100">
+                                RESET
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

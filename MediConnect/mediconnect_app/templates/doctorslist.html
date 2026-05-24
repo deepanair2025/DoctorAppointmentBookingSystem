@@ -1,0 +1,25 @@
+{% extends "base.html"%}
+{% load static %}
+{% block content %}
+
+<div class = "dr_list_container">
+
+{% for i in dr%}
+
+    <div class="card" style="width: 18rem;">
+        <img src="/media/{{i.image}}" class="card-img-top" alt="..." width = "100px" height = "300px">
+        <div class="card-body">
+            <h5 class="card-title">{{i.user.first_name}} {{i.user.last_name}}</h3>
+            <h6 class="card-title">{{i.designation}}</h6>
+            <h6 class="card-title">{{i.department}}</h6>
+            <a href="/edit_doctor/{{i.id}}" class="btn btn-primary">Edit</a>
+            <a href="/delete_doctor/{{i.id}}" class="btn btn-primary">Delete</a>
+        </div>
+    </div>
+{% endfor %}
+
+</div>
+
+        
+
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load static%}
+{% block content %}
+
+
+    <hr>
+
+
+<div class="container my-5">
+    <div class="d-flex justify-content-center">
+        <div class="view_appointment_dr">
+            <a href="/doctor_appointment_view/" class="text-decoration-none text-dark">
+                <img src="{% static 'image/ONZFBB0.jpg' %}"
+                     alt="logo"
+                     class="img-fluid rounded">
+
+                <h2 class="text_style mt-3">VIEW APPOINTMENTS</h2>
+            </a>
+        </div>
+    </div>
+</div>
+
+    <hr>
+{% endblock %}

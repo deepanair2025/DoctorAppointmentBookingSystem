@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<!-- Bootstrap JS (needed for carousel) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<div class="container-fluid px-0">
+
+    <!-- Carousel -->
+    <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
+
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2"></button>
+        </div>
+
+        <div class="carousel-inner">
+
+            <div class="carousel-item active">
+                <img src="{% static 'image/national-cancer-institute-NFvdKIhxYlU-unsplash.jpg' %}"
+                     class="d-block w-100 carousel_img"
+                     alt="slide1">
+            </div>
+
+            <div class="carousel-item">
+                <img src="{% static 'image/team-young-specialist-doctors-standing-corridor-hospital.jpg' %}"
+                     class="d-block w-100 carousel_img"
+                     alt="slide2">
+            </div>
+
+            <div class="carousel-item">
+                <img src="{% static 'image/female-psychologist-consulting-patient-desk-hospital.jpg' %}"
+                     class="d-block w-100 carousel_img"
+                     alt="slide3">
+            </div>
+
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+
+    </div>
+
+    <!-- Buttons Section -->
+    <div class="container py-4">
+
+        <div class="row justify-content-center text-center g-3">
+
+            <div class="col-12 col-md-4">
+                <a href="/find_dr/" class="btn btn-primary w-100 py-3">
+                    Book Appointment
+                </a>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <a href="/viewappointment/" class="btn btn-success w-100 py-3">
+                    View Appointment
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

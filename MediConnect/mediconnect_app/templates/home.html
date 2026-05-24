@@ -1,0 +1,203 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOME</title>
+
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+
+    <!-- Bootstrap 5 ONLY -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+
+<body class="base_body">
+
+<nav class="navbar navbar-expand-lg navbar-dark" style="background:#1f3c88;">
+
+    <div class="container">
+
+        <!-- Logo -->
+        <a class="navbar-brand" href="
+            {% if user.is_authenticated %}
+                {% if user.is_superuser %}/reception_home/
+                {% elif user.doctor %}/doctor_home/
+                {% else %}/
+                {% endif %}
+            {% else %}/
+            {% endif %}
+        ">
+            <img src="https://pbs.twimg.com/profile_images/1757364586125144064/JadHxRWX_400x400.jpg"
+                 class="logo_img" alt="logo">
+        </a>
+
+        <!-- Toggle button -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navbar Links -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                <li class="nav-item">
+                        <a class="nav-link active"aria-current="page" href="{% if user.is_authenticated %}
+                                                        {% if user.is_superuser %}
+                                                            /reception_home/
+                                                        {% elif user.doctor %}
+                                                            /doctor_home/
+                                                        {% else %}
+                                                            /
+                                                        {% endif %}
+                                                        {% else %}
+                                                        /
+                                                        {% endif %}">Home
+                        </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/about/">About Us</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/find_dr/">Doctor</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/contact_us/">Contact Us</a>
+                </li>
+
+            </ul>
+
+
+            <div class="d-flex align-items-center gap-2">
+
+                <a class="btn btn-primary btn-sm" href="/find_dr/">Book Appointment</a>
+
+                {% if user.is_authenticated %}
+
+                <div class="dropdown">
+
+                    <button class="btn btn-light btn-sm dropdown-toggle"
+                            data-bs-toggle="dropdown">
+
+                        {{ user.first_name|default:user.username }}
+
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+
+                        <li>
+                            <a class="dropdown-item" href="/logout">
+                                <img src="{% static 'image/user.png' %}" width="18">
+                                Logout
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+                {% else %}
+
+                <a href="/login/" class="btn btn-outline-light btn-sm">
+                    Login
+                </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- CAROUSEL -->
+<div class="container-fluid px-0">
+
+<div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
+
+    <div class="carousel-indicators">
+        <button data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active"></button>
+        <button data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1"></button>
+        <button data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2"></button>
+        <button data-bs-target="#carouselExampleIndicators" data-bs-slide-to="3"></button>
+    </div>
+
+    <div class="carousel-inner">
+
+        <div class="carousel-item active">
+            <img src="{% static 'image/national-cancer-institute-NFvdKIhxYlU-unsplash.jpg' %}"
+                 class="d-block w-100 carousel_img">
+        </div>
+
+        <div class="carousel-item">
+            <img src="{% static 'image/pexels-gustavo-fring-7446995.jpg' %}"
+                 class="d-block w-100 carousel_img">
+        </div>
+
+        <div class="carousel-item">
+            <img src="{% static 'image/team-young-specialist-doctors-standing-corridor-hospital.jpg' %}"
+                 class="d-block w-100 carousel_img">
+        </div>
+
+        <div class="carousel-item">
+            <img src="{% static 'image/female-psychologist-consulting-patient-desk-hospital.jpg' %}"
+                 class="d-block w-100 carousel_img">
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+<!-- TEXT -->
+<div class="container py-4">
+    <p class="text-center">
+        <p class = "home_paragraph">Your health is our priority. 
+          Our Hospital ensures you and your family receive the best possible medical care and assistance. 
+          We strive to create a warm and safe healing environment for you and your family. Over the past decade, 
+          hospital has been unflinchingly devoted to improving healthcare and treatment. 
+          Medical specialists have been working diligently to conduct research and educate future generations of doctors 
+          and healthcare workers. As our entire team works toward your speedy recovery, 
+          we utilize highly-trained doctors and cutting-edge technology in the field of medical sciences.</p>
+    </p>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer-section">
+
+    <div class="container">
+
+        <div class="row text-center">
+
+            <div class="col-md-6 mb-3">
+                <strong>Emergency</strong><br>
+                +91 8271677245
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <strong>Enquiry</strong><br>
+                04822 259 800 | 254 700 | 278 600
+            </div>
+
+        </div>
+
+        <div class="text-center mt-3">
+            © 2026 MediConnect. All Rights Reserved
+        </div>
+
+    </div>
+
+</footer>
+
+</body>
+</html>

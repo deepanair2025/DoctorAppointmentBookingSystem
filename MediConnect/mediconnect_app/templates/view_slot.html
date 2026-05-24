@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container py-4">
+
+    <h4 class="mb-3">
+        Available Slots - Dr.{{ doctor.user.first_name }}
+    </h4>
+
+    <!-- Date Filter -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <form method="get" class="row g-2 align-items-end">
+
+                <div class="col-md-4">
+                    <label class="form-label">Select Date</label>
+                    <input type="date" name="date" value="{{ selected_date}}" min="{% now 'Y-m-d' %}"class="form-control">
+                </div>
+
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary w-100">
+                        Check
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- Slots Section -->
+    {% if slots %}
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="date" value="{{ selected_date }}">
+
+                <div class="row g-3 align-items-end">
+
+                    <div class="col-md-8">
+                        <label class="form-label">Select Slot</label>
+
+                        <select name="slot_id" class="form-select" required>
+                            <option value="">Select Slot</option>
+                            {% for slot in slots %}
+                                <option value="{{ slot.id }}">
+                                    {{ slot.start_time|time:'h:i A' }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <button type="submit" class="btn btn-success w-100">
+                            Book Appointment
+                        </button>
+                    </div>
+
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+    {% else %}
+
+        <div class="alert alert-danger mt-3">
+            No slots available for this date
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

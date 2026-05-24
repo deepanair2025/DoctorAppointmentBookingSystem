@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<hr>
+<h2>General Appointment</h2>
+
+<form method = 'POST'>
+    {% csrf_token %}
+            
+    {{fm.as_table}}
+    <button type=" submit">Book Appointment</button>
+
+</form>
+
+<h3>*Appointments are not available on Saturdays & Sundays/Public Holidays</h3>
+
+{% endblock %}

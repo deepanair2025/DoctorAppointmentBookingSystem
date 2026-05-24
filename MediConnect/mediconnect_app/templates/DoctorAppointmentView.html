@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container py-4">
+
+    <h3 class="mb-3">Welcome Dr. {{ doctor.user.first_name }}</h3>
+
+    <!-- Date Filter Card -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <form method="get" class="row g-3 align-items-end">
+                <div class="col-md-4">
+                    <label class="form-label">Select Date</label>
+                    <input type="date" name="date" value="{{ selected_date }}" min="{% now 'Y-m-d' %}" class="form-control">
+                </div>
+
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary w-100">
+                        View
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Appointment Table -->
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            {% if appointment %}
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Patient Name</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for appointment in appointment %}
+                        <tr>
+                            <td>{{ appointment.patient.user.first_name }}</td>
+                            <td>{{ appointment.date }}</td>
+                            <td>{{ appointment.slot.start_time }}</td>
+                            <td>{{appointment.status}}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+                <p class="text-muted mb-0">No appointments found.</p>
+            {% endif %}
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

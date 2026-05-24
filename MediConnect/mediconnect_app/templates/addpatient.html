@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-4" style="max-width:500px;">
+
+    <h4>Add New Patient</h4>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <input type="text" name="first_name" placeholder="First Name"
+                class="form-control mb-2" required>
+
+        <input type="text" name="last_name" placeholder="Last Name"
+                class="form-control mb-2">
+
+        <input type="text" name="age" placeholder="Age"
+               class="form-control mb-2" required>
+
+        <select name="gender" class="form-control mb-2">
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <input type="text" value="{{ mobile }}"
+               class="form-control mb-3" readonly>
+
+        <input type="text" name="address" placeholder="Address"
+               class="form-control mb-2" required>
+
+        <button type="submit" class="btn btn-success w-100">
+            Add & Continue
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

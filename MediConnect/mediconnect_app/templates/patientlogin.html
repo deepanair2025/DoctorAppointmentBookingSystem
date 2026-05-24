@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Login</title>
+
+     <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+
+    <nav class="navbar bg-body-tertiary navbar bg-primary data-bs-theme="dark>
+    <div class="container">
+    <a class="navbar-brand" href="/">
+      <img src="{% static 'image/8c391953-3406-40ce-b4f1-389b6c1fe3d9.jpg' %}" alt="logo" width="100" height="100">
+    </a>
+  </div>
+</nav>
+
+<div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+  </div>
+  <div class="carousel-inner" >
+    <div class="carousel-item active ">
+      <img class = "carousel_img"  src="{% static 'image/national-cancer-institute-NFvdKIhxYlU-unsplash.jpg' %}" class="d-block w-100" alt="...">
+    </div>
+    <div class="carousel-item ">
+      <img  class = "carousel_img" src="{% static 'image/team-young-specialist-doctors-standing-corridor-hospital.jpg' %}" class="d-block w-100" alt="...">
+    </div>
+    <div class="carousel-item ">
+      <img  class = "carousel_img"  src="{% static 'image/female-psychologist-consulting-patient-desk-hospital.jpg' %}" class="d-block w-100" alt="...">
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+<hr>
+<div class="patient_login">
+    <div class = "find_dr">
+         <img src="{% static 'image/282031-P6KHHO-429.jpg' %}" alt="logo" width="300px" height="200px">
+         <h2 class = "text_style">Find A Doctor</h2>
+
+    </div>
+    <div class = "view_appointment">
+        <img src="{% static 'image/ONZFBB0.jpg' %}" alt="logo" width="300px" height="200px">
+         <h2 class = "text_style">Book Appointment</h2>
+
+    </div>
+        
+    </body>
+</div>
+
+<hr>
+
+<div class = "login_container">
+    <a class="login_btn" href="/login/" role="button">EXISTING PATIENTS - LOGIN HERE</a>
+    <a class="register_btn" href="/register/" role="button">NEW HOSPITAL PATIENTS -REGISTER HERE</a>
+</div>
+
+
+<hr>
+</body>
+
+</html>

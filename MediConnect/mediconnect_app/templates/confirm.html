@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-4" style="max-width: 700px;">
+
+    <div class="card shadow p-4">
+        <h3 class="text-center mb-4 text-success">
+            Confirm Appointment
+        </h3>
+
+        <!-- Patient Details -->
+        <h5 class="mb-3">Patient Details</h5>
+
+        <p><strong>Name:</strong>
+            {{ patient.user.first_name }} {{ patient.user.last_name }}
+        </p>
+
+        <p><strong>Age:</strong>
+            {{ patient.age }}
+        </p>
+
+        <p><strong>Gender:</strong>
+            {{ patient.gender }}
+        </p>
+
+        <p><strong>Mobile:</strong>
+            {{ patient.phone }}
+        </p>
+
+        <hr>
+
+        <!-- Doctor Details -->
+        <h5 class="mb-3">Appointment Details</h5>
+
+        <p><strong>Doctor:</strong>
+            {{ doctor.user.first_name }} {{ doctor.user.last_name }}
+        </p>
+
+        <p><strong>Specialization:</strong>
+            {{ doctor.specialization }}
+        </p>
+
+        <p><strong>Date:</strong>
+            {{ slot.date }}
+        </p>
+
+        <p><strong>Time:</strong>
+            {{ slot.start_time }} - {{ slot.end_time }}
+        </p>
+
+        <p><strong>Consultation Fee:</strong>
+            ₹{{ doctor.consultation_fee }}
+        </p>
+
+        <hr>
+
+        <!-- Confirm Button -->
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-success w-100">
+                Confirm & Proceed
+            </button>
+        </form>
+    </div>
+
+</div>
+
+{% endblock %}

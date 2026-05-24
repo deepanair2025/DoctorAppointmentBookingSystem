@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-12 col-md-10 col-lg-7">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body p-4">
+
+                    <h3 class="mb-4 text-center">Add Doctor Slots</h3>
+
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <!-- Doctor -->
+                        <div class="mb-3">
+                            <label class="form-label">Doctor</label>
+                            <select name="doctor" class="form-select" required>
+                                <option value="">Select Doctor</option>
+                                {% for doctor in doctors %}
+                                    <option value="{{ doctor.id }}">
+                                        Dr. {{ doctor.user.first_name }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <!-- Date -->
+                        <div class="mb-3">
+                            <label class="form-label">Date</label>
+                            <input type="date" name="date" class="form-control" required>
+                        </div>
+
+                        <!-- Start Time -->
+                        <div class="mb-3">
+                            <label class="form-label">Start Time</label>
+                            <input type="time" name="start_time" class="form-control" required>
+                        </div>
+
+                        <!-- End Time -->
+                        <div class="mb-3">
+                            <label class="form-label">End Time</label>
+                            <input type="time" name="end_time" class="form-control" required>
+                        </div>
+
+                        <!-- Slot Duration -->
+                        <div class="mb-4">
+                            <label class="form-label">Slot Duration (minutes)</label>
+                            <input type="number" name="slot_duration"
+                                   class="form-control"
+                                   value="10" min="1" required>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-flex flex-column flex-md-row gap-2">
+
+                            <button type="submit" class="btn btn-success w-100">
+                                Submit
+                            </button>
+
+                            <button type="reset" class="btn btn-outline-secondary w-100">
+                                Reset
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container py-4">
+
+    <h4 class="mb-3">Search Patient</h4>
+
+    <!-- Search Form -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+
+            <form method="post" class="row g-2">
+                {% csrf_token %}
+
+                <div class="col-md-8">
+                    <input type="text" name="mobile"
+                           class="form-control"
+                           placeholder="Enter mobile number"
+                           value="{{ mobile|default:'' }}">
+                </div>
+
+                <div class="col-md-4">
+                    <button type="submit" class="btn btn-primary w-100">
+                        Search
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <hr>
+
+    <!-- Patient List -->
+    {% if patients %}
+
+        <h5 class="mb-3">Select Patient</h5>
+
+        <div class="row g-3">
+
+            {% for p in patients %}
+            <div class="col-12 col-md-6 col-lg-4">
+
+                <div class="card shadow-sm h-100">
+
+                    <div class="card-body">
+
+                        <p class="mb-1">
+                            <strong>Patient:</strong> {{ p.user.first_name }}
+                        </p>
+
+                        <p class="mb-1">
+                            <strong>Age:</strong> {{ p.age }}
+                        </p>
+
+                        <p class="mb-1">
+                            <strong>Gender:</strong> {{ p.gender }}
+                        </p>
+
+                        <p class="mb-3">
+                            <strong>Mobile:</strong> {{ p.phone }}
+                        </p>
+
+                        <a href="/confirm_booking/{{p.id}}/{{doctor.id}}/{{slot.id}}/"
+                           class="btn btn-success btn-sm w-100">
+                            Select
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        {% if mobile %}
+            <div class="alert alert-warning mt-3">
+                No patients found
+            </div>
+        {% endif %}
+
+    {% endif %}
+
+    <!-- Add New Patient -->
+    {% if mobile %}
+        <div class="mt-4">
+            <a href="/add_patient/{{mobile}}/{{doctor.id}}/{{slot.id}}/"
+               class="btn btn-primary w-100 w-md-auto">
+                + Add New Patient
+            </a>
+        </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

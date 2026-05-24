@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <title>REGISTRATION</title>
+</head>
+<body>
+    <nav class="navbar bg-body-tertiary navbar bg-primary" data-bs-theme="dark">
+    <div class="container">
+    <a class="navbar-brand" href="/">
+        <img src="{% static 'image/8c391953-3406-40ce-b4f1-389b6c1fe3d9.jpg' %}" alt="logo" width="100" height="100">
+    </a>
+  </div>
+</nav>
+
+<h3 class=" fm_heading">Please fill the Registration Details</h3>
+<br>
+
+<div class = "reg">
+    <form action = '/register/' method = 'POST' class = 'fm'>
+        {%  csrf_token %}
+
+        <input type="text" name = 'fname' placeholder="First Name" class = "form-control">
+        <input type="text" name = 'lname' placeholder="Last Name" class = "form-control" >
+        <input type="date" name = 'dob' placeholder="Date of Birth(DD-MM-YYYY)" class = "form-control">
+        <input type="text" name = 'mr_no' placeholder="MR Number (optional)" class = 'form-control'>
+        <select name="gender" class = 'form-control'>
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+        <input type="tel"  name = 'mobile' placeholder="Mobile Number" pattern = "[0-9]{10}" maxlength="10" required class = "form-control">
+        <input type="text" name = 'address' placeholder="address" class = "form-control">
+        <input type="email" name = 'em' placeholder="email" class = 'form-control'>
+
+    
+        <input type="submit" value = "Book Now" class="btn btn-primary form-control">
+        <input type="reset" Value = "Reset" class="btn btn-primary form-control">
+
+    </form>
+
+</div>
+
+    
+</body>
+</html>

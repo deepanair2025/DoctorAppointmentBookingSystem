@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<!-- Search Form -->
+<div class="container mt-4">
+    <form method="post" action="/find_dr/">
+        {% csrf_token %}
+
+        <!-- Bootstrap Row -->
+        <div class="row g-2 align-items-center">
+
+
+            <div class="col-md-4">
+                <select name="department" class="form-select">
+                    <option value="">-- Department --</option>
+
+                    {% for dept in departments %}
+                        <option value="{{ dept.name }}">
+                            {{ dept.name }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <!-- Symptoms Input -->
+            <div class="col-md-5">
+                <input type="text"
+                       name="symptoms"
+                       placeholder="Enter symptoms..."
+                       class="form-control">
+            </div>
+
+            <!-- Submit Button -->
+            <div class="col-md-3 d-grid">
+                <button type="submit" class="btn btn-primary">
+                    Find Doctor
+                </button>
+            </div>
+
+        </div>
+    </form>
+</div>
+
+
+<!-- Doctor Cards -->
+<div class="container mt-5">
+    <div class="row g-4">
+
+        {% for i in doctors %}
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <img src="/media/{{ i.image }}"
+                     class="card-img-top"
+                     alt="Doctor Image"
+                     style="height: 300px; object-fit: cover;">
+
+                <div class="card-body">
+                    <h4 class="card-title">
+                        {{ i.user.first_name }} {{ i.user.last_name }}
+                    </h4>
+
+                    <h6 class="text-muted">
+                        {{ i.designation }}
+                    </h6>
+
+                    <p class="card-text">
+                        {{ i.department }}
+                    </p>
+
+                    <a href="/patient_view_doctor/{{ i.id }}"
+                       class="btn btn-outline-primary btn-sm">
+                        Profile
+                    </a>
+
+                    <a href="/view_slots/{{ i.id }}"
+                       class="btn btn-primary btn-sm">
+                        Book Appointment
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+
+{% endblock %}
